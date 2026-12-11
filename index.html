@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UIUC Schedule Finder</title>
-    <script type="module" crossorigin src="./assets/index-DiYZrO8k.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BaIecwFD.css">
+    <script type="module" crossorigin src="./assets/index-BAhoyMSi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B1ezpoq7.css">
   </head>
   <body>
     <form id="course-form" class="app course-form">
@@ -114,6 +114,27 @@
           <div data-part="class-choices" class="course-choices" hidden></div>
           <div data-part="format-choices" class="course-choices" hidden></div>
           <div data-part="program-choices" class="course-choices" hidden></div>
+          <div class="field locked-field">
+            <label for="locked-crn">Locked sections</label>
+            <p id="locked-hint" class="hint">
+              Sections you already have. Every schedule includes them, even if they show as full. Lock one with its Lock button in a
+              schedule's sections, or by its CRN here.
+            </p>
+            <ul data-part="locked-list" class="locked-list" aria-label="Locked sections" hidden></ul>
+            <div class="locked-add">
+              <input
+                id="locked-crn"
+                data-part="locked-crn-input"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="CRN, like 73683"
+                aria-describedby="locked-hint locked-error"
+              />
+              <button data-part="locked-add-button" class="secondary-button" type="button">Lock</button>
+            </div>
+            <p id="locked-error" data-part="locked-error" class="field-error" role="alert" hidden></p>
+          </div>
         </div>
 
         <div class="panel-section" data-section="about">
