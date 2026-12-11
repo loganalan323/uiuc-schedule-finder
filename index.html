@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UIUC Schedule Finder</title>
-    <script type="module" crossorigin src="./assets/index-BAhoyMSi.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B1ezpoq7.css">
+    <script type="module" crossorigin src="./assets/index-BwlQPZ09.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-V2O4vLxf.css">
   </head>
   <body>
     <form id="course-form" class="app course-form">
@@ -13,6 +13,13 @@
         <h1>UIUC Schedule Finder</h1>
         <p class="subtitle">Spring 2027 · Weekly schedules with no time conflicts, from Course Explorer's real sections.</p>
       </header>
+
+      <!-- Your course lists: each keeps its own courses, choices, and rules. Pressing one switches to it. -->
+      <div class="course-lists" role="group" aria-labelledby="course-lists-label">
+        <span id="course-lists-label" class="course-lists-label">Course lists</span>
+        <div id="course-list-tabs" class="course-list-tabs"></div>
+        <button id="new-course-list" class="course-list-new" type="button">+ New list</button>
+      </div>
 
       <!-- A summary of the plan. Pressing a part opens that part in the editing panel. -->
       <div class="plan-bar" role="group" aria-label="Your plan">
@@ -98,6 +105,15 @@
         </div>
 
         <div class="panel-section" data-section="courses">
+          <!-- Only you have course lists; friends aren't kept between visits. -->
+          <div data-part="list-settings" class="list-settings">
+            <div class="field">
+              <label for="list-name">List name</label>
+              <input id="list-name" data-part="list-name-input" type="text" autocomplete="off" maxlength="40" aria-describedby="list-name-hint" />
+              <p id="list-name-hint" class="hint">This list keeps its own courses, the choices below, and your rules. Switch lists above the plan.</p>
+            </div>
+            <button data-part="delete-list-button" class="secondary-button" type="button">Delete this list</button>
+          </div>
           <div class="field">
             <label for="course-input">Courses</label>
             <input
